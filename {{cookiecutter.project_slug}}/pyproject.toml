@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build_backend = "setuptools.build_meta"
+
+[project]
+name = "{{cookiecutter.project_slug}}"
+version = "0.1.0"
+description = "{{cookiecutter.project_name}}"
+readme = "README.md"
+requires-python = ">={{cookiecutter.python_version}}"
+authors = [
+    {name = "{{cookiecutter.author_name}}"}
+]
+
+dependencies = [
+    "numpy",
+    "pandas",
+    "scikit-learn",
+    "pyyaml",
+]
+
+[project.optional-dependecies]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "ruff",
+    "pre-commit",
+]
+
+mlops = [
+    "dvc"
+    "mlflow",
+]
+
+api = [
+    "fastapi",
+    "uvicorn",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
